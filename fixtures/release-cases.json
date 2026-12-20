@@ -1,0 +1,110 @@
+[
+  {
+    "name": "exact current policy match still requires source review",
+    "input": {
+      "ghVersion": "gh version 2.108.0",
+      "attestationVerified": true,
+      "artifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedArtifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceRepository": "acme/widget",
+      "expectedSourceRepository": "acme/widget",
+      "sourceRef": "refs/tags/v1.2.3",
+      "expectedSourceRef": "refs/tags/v1.2.3",
+      "signerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "expectedSignerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "sourceDigest": "0123456789abcdef0123456789abcdef01234567",
+      "expectedSourceDigest": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "expectedOutcome": "provenance_matches_policy_review_required"
+  },
+  {
+    "name": "old CLI must be upgraded before its successful result is considered",
+    "input": {
+      "ghVersion": "gh version 2.101.0",
+      "attestationVerified": true,
+      "artifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedArtifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceRepository": "acme/widget",
+      "expectedSourceRepository": "acme/widget",
+      "sourceRef": "refs/heads/Release",
+      "expectedSourceRef": "refs/heads/release",
+      "signerWorkflow": "acme/widget/.github/workflows/release.yml/extra",
+      "expectedSignerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "sourceDigest": "0123456789abcdef0123456789abcdef01234567",
+      "expectedSourceDigest": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "expectedOutcome": "upgrade_cli"
+  },
+  {
+    "name": "case-only source ref mismatch blocks on a patched CLI",
+    "input": {
+      "ghVersion": "2.108.0",
+      "attestationVerified": true,
+      "artifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedArtifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceRepository": "acme/widget",
+      "expectedSourceRepository": "acme/widget",
+      "sourceRef": "refs/heads/Release",
+      "expectedSourceRef": "refs/heads/release",
+      "signerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "expectedSignerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "sourceDigest": "0123456789abcdef0123456789abcdef01234567",
+      "expectedSourceDigest": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "expectedOutcome": "block_identity_mismatch"
+  },
+  {
+    "name": "a similarly prefixed workflow is not the expected workflow",
+    "input": {
+      "ghVersion": "2.108.0",
+      "attestationVerified": true,
+      "artifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedArtifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceRepository": "acme/widget",
+      "expectedSourceRepository": "acme/widget",
+      "sourceRef": "refs/tags/v1.2.3",
+      "expectedSourceRef": "refs/tags/v1.2.3",
+      "signerWorkflow": "acme/widget/.github/workflows/release.yml-untrusted",
+      "expectedSignerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "sourceDigest": "0123456789abcdef0123456789abcdef01234567",
+      "expectedSourceDigest": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "expectedOutcome": "block_identity_mismatch"
+  },
+  {
+    "name": "artifact digest mismatch blocks",
+    "input": {
+      "ghVersion": "2.108.0",
+      "attestationVerified": true,
+      "artifactDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expectedArtifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceRepository": "acme/widget",
+      "expectedSourceRepository": "acme/widget",
+      "sourceRef": "refs/tags/v1.2.3",
+      "expectedSourceRef": "refs/tags/v1.2.3",
+      "signerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "expectedSignerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "sourceDigest": "0123456789abcdef0123456789abcdef01234567",
+      "expectedSourceDigest": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "expectedOutcome": "block_identity_mismatch"
+  },
+  {
+    "name": "missing attestation blocks",
+    "input": {
+      "ghVersion": "2.108.0",
+      "attestationVerified": false,
+      "artifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedArtifactDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceRepository": "acme/widget",
+      "expectedSourceRepository": "acme/widget",
+      "sourceRef": "refs/tags/v1.2.3",
+      "expectedSourceRef": "refs/tags/v1.2.3",
+      "signerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "expectedSignerWorkflow": "acme/widget/.github/workflows/release.yml",
+      "sourceDigest": "0123456789abcdef0123456789abcdef01234567",
+      "expectedSourceDigest": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "expectedOutcome": "stop_unverified"
+  }
+]

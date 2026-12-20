@@ -1,0 +1,21 @@
+{
+  "name": "knolo-release-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test test.mjs && node verify.mjs",
+    "refresh": "node verify.mjs --refresh"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.3",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.5",
+    "@knolo/core": "6.2.6",
+    "@modelcontextprotocol/client": "2.3.1"
+  }
+}
